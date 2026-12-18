@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bem-vinda à turma! | Brownie Caramelizado Santa Bala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--pet:#005D7E;--pet2:#1A8CA7;--esc:#00384D;--dour:#E9B872;--muted:#A9D3E0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff;font:17px/1.6 "DM Sans",system-ui,sans-serif;background:radial-gradient(120% 90% at 30% 15%,var(--pet2) 0%,var(--pet) 55%,#004A66 100%);display:flex;align-items:center;justify-content:center;padding:32px 18px}
+.box{width:100%;max-width:520px;text-align:center}
+.logo{width:120px;margin:0 auto 18px;display:block}
+.eti{display:block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dour);margin-bottom:8px}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(38px,8vw,52px);line-height:1.05;margin:0}
+h1 em{color:var(--dour)}
+.sub{color:var(--muted);margin:12px 0 26px}
+.passo{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:20px;text-align:left;margin-bottom:12px;display:flex;gap:14px}
+.passo .n{flex:0 0 34px;height:34px;border-radius:50%;background:var(--dour);color:var(--esc);font-weight:700;display:flex;align-items:center;justify-content:center}
+.passo b{display:block;font-size:17px}
+.passo p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.grupo{display:block;margin:14px 0 4px;background:var(--dour);color:var(--esc);font-weight:700;text-decoration:none;text-align:center;border-radius:999px;padding:15px 20px;box-shadow:0 10px 24px rgba(0,30,40,.3)}
+.grupo:hover{background:#f2c98c}
+.ass{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:26px;color:var(--dour);margin-top:18px}
+</style>
+</head>
+<body>
+<main class="box">
+  <img class="logo" src="/curso/img/logo.webp" alt="Santa Bala">
+  <span class="eti">Compra confirmada</span>
+  <h1>Bem-vinda à <em>Turma de Janeiro!</em></h1>
+  <p class="sub">Que alegria ter você aqui. Falta só um passo importante:</p>
+
+  <div class="passo"><span class="n">1</span><div>
+    <b>Entre no grupo das alunas</b>
+    <p>É por lá que vamos avisar a data do aulão ao vivo de tira-dúvidas com a Sara.</p>
+    <a class="grupo" id="grupo" href="https://chat.whatsapp.com/JKEju6gEmA70Xgsq0LoXjx" target="_blank" rel="noopener" data-pv="grupo-alunas">Entrar no grupo das alunas</a>
+  </div></div>
+
+  <div class="passo"><span class="n">2</span><div>
+    <b>Confira seu e-mail</b>
+    <p>O acesso ao curso chega pela Kiwify. Os módulos iniciais e o material em PDF já estão liberados. Os módulos avançados abrem 7 dias após a confirmação do pagamento.</p>
+  </div></div>
+
+  <div class="ass">Prepare as panelas! 💙</div>
+</main>
+<script>
+(function(){
+  const NO_SITE = /santabala\.vercel\.app$|santabala\.com\.br$/.test(location.hostname);
+  const id = (k, s) => { try { let v = s.getItem(k); if (!v) { v = Math.random().toString(36).slice(2) + Date.now().toString(36); s.setItem(k, v); } return v; } catch { return ""; } };
+  const SID = id("sb_sid", sessionStorage), VID = id("sb_vid", localStorage);
+  const IGN = (() => { try { return localStorage.getItem("sb_ignorar") === "1"; } catch { return false; } })();
+  function track(alvo){
+    if (!NO_SITE || IGN) return;
+    try {
+      const d = JSON.stringify({ tipo:"clique", alvo:"pv-" + alvo, sid:SID, vid:VID, ref:document.referrer || null, tela:screen.width + "x" + screen.height, idioma:navigator.language });
+      navigator.sendBeacon ? navigator.sendBeacon("/api/t", new Blob([d], {type:"application/json"}))
+        : fetch("/api/t", {method:"POST", body:d, keepalive:true, headers:{"content-type":"application/json"}}).catch(() => {});
+    } catch {}
+  }
+  track("obrigado");
+  document.getElementById("grupo").addEventListener("click", () => track("grupo-alunas"));
+})();
+</script>
+</body>
+</html>

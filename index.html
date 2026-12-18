@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Santa Bala | Doceria em Goiânia</title>
+<meta name="description" content="A doceria que viralizou o Morango do Amor! A 1ª de Goiânia especializada em caramelo! Encomendas, delivery, eventos e cursos.">
+<meta name="theme-color" content="#005D7E">
+<meta property="og:title" content="Santa Bala | Doceria em Goiânia">
+<meta property="og:description" content="A doceria que viralizou o Morango do Amor! A 1ª de Goiânia especializada em caramelo!">
+<meta property="og:image" content="marca/logo.webp">
+<link rel="icon" href="marca/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+:root{--petroleo:#005D7E;--petroleo-claro:#1A8CA7;--ink:#FFFFFF;--muted:#A9D3E0;--dourado:#E9B872}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 80% at 50% 30%,var(--petroleo-claro) 0%,var(--petroleo) 55%,#004A66 100%)}
+body{background:var(--petroleo);
+  color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;min-height:100svh;-webkit-tap-highlight-color:transparent}
+main{max-width:520px;margin:0 auto;padding:28px 18px 40px;display:flex;flex-direction:column;align-items:center}
+a{color:inherit;text-decoration:none}
+
+.logo{width:min(40vw,170px);height:auto;flex:none}
+.bio{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:clamp(21px,5.4vw,25px);line-height:1.2;letter-spacing:.005em;text-align:center;margin:10px 8px 0}
+.bio em{font-style:italic;color:var(--dourado)}
+.bio{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.bio .bio2{display:block;font-size:.78em;margin-top:4px;opacity:.92}
+.line{width:48px;height:2px;background:var(--dourado);border-radius:2px;margin:14px auto 0}
+
+.social{display:flex;gap:14px;margin:16px 0 6px}
+.social a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 6px 14px rgba(0,30,45,.25);transition:background .2s,transform .2s,box-shadow .2s}
+.social a:hover,.social a:focus-visible{background:var(--dourado);transform:translateY(-2px);box-shadow:0 10px 20px rgba(0,30,45,.35)}
+.social a{color:var(--petroleo)}
+.social svg{width:20px;height:20px}
+
+h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:27px;line-height:1.15;margin:28px 0 2px;text-align:center}
+h2 em{font-style:italic;color:var(--dourado)}
+
+.btn{position:relative;width:100%;margin-top:12px;display:flex;align-items:center;gap:14px;min-height:62px;padding:10px 18px;
+  border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 10px 24px rgba(0,30,45,.25);transition:background .2s,transform .2s,border-color .2s}
+.btn:hover,.btn:focus-visible{background:rgba(255,255,255,.14);border-color:var(--dourado);transform:translateY(-2px)}
+.btn img{width:62px;height:62px;border-radius:10px;object-fit:cover;flex:none;margin:-2px 0 -2px -8px}
+.btn .t{flex:1;font-weight:500;font-size:16px;line-height:1.3}
+.btn small{display:block;font-weight:400;font-size:13.5px;color:var(--muted);margin-top:3px}
+.btn .seta{color:var(--dourado);font-size:20px;flex:none}
+.btn.destaque{background:var(--dourado);color:#00384D;border-color:var(--dourado)}
+.btn.destaque small{color:#1d4a5a}.btn.destaque .seta{color:#00384D}
+.btn.destaque:hover,.btn.destaque:focus-visible{background:#F0C98F}
+
+.lista{width:100%}
+.lugar{width:100%;margin-top:10px;display:flex;gap:14px;align-items:center;padding:12px 16px 12px 12px;border-radius:16px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);transition:background .2s,border-color .2s,transform .2s}
+.lugar:hover,.lugar:focus-visible{background:rgba(255,255,255,.12);border-color:rgba(233,184,114,.6);transform:translateY(-2px)}
+.lugar > svg{width:40px;height:40px;padding:10px;border-radius:50%;background:#fff;fill:var(--petroleo);flex:none;box-shadow:0 4px 10px rgba(0,30,45,.2)}
+.lugar > div{flex:1;min-width:0;display:flex;flex-direction:column}
+.lugar b{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;font-weight:500;font-size:15.5px}
+.lugar .hor{order:1;display:block;font-size:13.5px;color:var(--ink);margin-top:3px}
+.lugar span:not(.hor):not(.mapa){order:2;display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+.lugar .mapa{display:none}
+/* pin animado: pulinho de tempos em tempos (cada cartão num momento) */
+.lugar > svg path{transform-box:fill-box;transform-origin:50% 100%;animation:pinPula 3.6s ease-in-out infinite}
+.lugar:nth-child(2) > svg path{animation-delay:.5s}
+.lugar:nth-child(3) > svg path{animation-delay:1s}
+.lugar:nth-child(4) > svg path{animation-delay:1.5s}
+@keyframes pinPula{0%,70%,100%{transform:translateY(0) scale(1,1)}76%{transform:translateY(0) scale(1.08,.9)}84%{transform:translateY(-22%) scale(.96,1.05)}92%{transform:translateY(0) scale(1.05,.94)}96%{transform:translateY(0) scale(1)}}
+.lugar:hover > svg path{animation:pinPula .9s ease-in-out}
+/* onde está funcionando: onda dourada saindo do pin */
+.lugar.destacado > svg,.lugar.aberto > svg{animation:pinOnda 2.2s ease-out infinite}
+@keyframes pinOnda{0%{box-shadow:0 4px 10px rgba(0,30,45,.2),0 0 0 0 rgba(233,184,114,.55)}80%,100%{box-shadow:0 4px 10px rgba(0,30,45,.2),0 0 0 12px rgba(233,184,114,0)}}
+@media (prefers-reduced-motion:reduce){.lugar > svg path,.lugar > svg{animation:none!important}}
+.lugar::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(233,184,114,.6);
+  background:no-repeat center/14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E9B872' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M9 7h8v8'/%3E%3C/svg%3E")}
+
+/* STATUS, CONTAGEM E "HOJE" */
+.status{margin-top:14px;display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:7px 14px;border-radius:999px;
+  background:rgba(0,40,56,.35);border:1px solid rgba(255,255,255,.14)}
+.status i{width:8px;height:8px;border-radius:50%;background:#7BE0A0;box-shadow:0 0 0 0 rgba(123,224,160,.7);animation:pulsa 2s infinite}
+.status.fechado i{background:#E9A3A3;animation:none}
+.status.ir{cursor:pointer}
+.lugar.piscar{animation:piscaLugar 1.4s ease}
+@keyframes piscaLugar{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 3px rgba(233,184,114,.8)}}
+@keyframes pulsa{0%{box-shadow:0 0 0 0 rgba(123,224,160,.6)}70%{box-shadow:0 0 0 9px rgba(123,224,160,0)}100%{box-shadow:0 0 0 0 rgba(123,224,160,0)}}
+.tag{display:inline-block;margin-top:7px;font-size:12px;font-weight:500;letter-spacing:.02em;padding:3px 9px;border-radius:999px;
+  background:var(--dourado);color:#00384D}
+.lugar .hor{color:var(--ink);opacity:.85}
+.lugar .hoje[hidden]{display:none}
+.lugar .hoje{display:inline-block;font-size:11.5px;font-weight:500;letter-spacing:.03em;padding:2px 8px;border-radius:999px;
+  background:var(--dourado);color:#00384D;vertical-align:2px;font-style:normal}
+.lugar .hoje.agora{background:#7BE0A0}
+.lugar.destacado{border-color:var(--dourado);background:rgba(233,184,114,.1)}
+
+/* BRINCADEIRA DO LOGO: pulinho + brilho + faíscas douradas */
+.logo-box{position:relative;width:min(40vw,170px);flex:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.logo-box .logo{width:100%;height:auto;aspect-ratio:440/344;display:block}
+.logo-box .shine{animation:none;background-position:130% 0}
+.logo-box.brilha .shine{animation:sweep .9s ease-in-out both}
+.logo-box.pula{animation:pulo .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pulo{0%{transform:scale(1)}35%{transform:scale(.94)}100%{transform:scale(1)}}
+.faisca{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);pointer-events:none;
+  background:radial-gradient(circle,#FFF4DC 0%,#E9B872 45%,rgba(233,184,114,0) 70%);border-radius:50%;
+  animation:faisca var(--d) cubic-bezier(.2,.7,.3,1) forwards}
+.faisca.estrela{background:none}
+.faisca.estrela::before{content:"";position:absolute;inset:0;background:#F3D29C;
+  clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+@keyframes faisca{0%{opacity:0;transform:translate(0,0) scale(.3)}20%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1)}}
+@media (prefers-reduced-motion:reduce){.faisca{display:none}.logo-box.pula{animation:none}}
+
+/* TEMAS POR DATA */
+/* Natal: gorrinho no "S" do logo (mesmo estilo creme + dourado da arte de Natal) */
+.gorro{position:absolute;left:48.48%;top:-4.64%;width:16.44%;pointer-events:none;opacity:0;transform-origin:50% 100%;
+  filter:drop-shadow(0 3px 4px rgba(0,30,45,.3))}
+.gorro img{width:100%;height:auto;display:block}
+.gorro{transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.22,.61,.36,1);transform:translateY(-22%) scale(.9)}
+.gorro.surge{opacity:1;transform:none}
+.gorro.pulinho{animation:pulinhoGorro .7s cubic-bezier(.3,1.4,.5,1)}
+@keyframes pulinhoGorro{0%{transform:none}35%{transform:translateY(-35%) rotate(-10deg)}70%{transform:translateY(3%) rotate(3deg)}100%{transform:none}}
+.neve{position:absolute;left:50%;top:22%;width:var(--s);height:var(--s);margin-left:calc(var(--s)/-2);pointer-events:none;color:#fff;
+  font-size:var(--s);line-height:1;animation:neve var(--d) ease-out forwards;text-shadow:0 0 6px rgba(255,255,255,.8)}
+@keyframes neve{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+/* Ano Novo: fogos */
+.fogo{position:absolute;width:var(--s);height:var(--s);border-radius:50%;pointer-events:none;background:var(--c);
+  box-shadow:0 0 8px 1px var(--c);animation:fogo var(--d) cubic-bezier(.15,.75,.35,1) forwards}
+@keyframes fogo{0%{opacity:1;transform:translate(0,0) scale(1)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 26px)) scale(.4)}}
+.rastro{position:absolute;width:3px;height:3px;border-radius:50%;background:#FFE7B8;box-shadow:0 0 6px #FFE7B8;pointer-events:none;
+  animation:sobe .45s ease-out forwards}
+@keyframes sobe{from{opacity:.9;transform:translateY(90px)}to{opacity:0;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.neve,.fogo,.rastro{display:none}.gorro{transition:none}.gorro.pulinho{animation:none}}
+
+/* SELETOR PEQUENO NO FINAL */
+.sel{width:100%;margin-top:30px;padding:6px 0 10px;border-top:1px solid rgba(233,184,114,.35);display:flex;flex-direction:column;align-items:center}
+.sel{--size:min(38vw,150px)}
+.reel{position:relative;width:100%;height:calc(var(--size) * 1.35);overflow:hidden;cursor:pointer;touch-action:manipulation;margin-top:6px;
+  -webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.reel img{position:absolute;left:50%;top:50%;width:var(--size);height:var(--size);margin:calc(var(--size)/-2) 0 0 calc(var(--size)/-2);
+  object-fit:contain;pointer-events:none;will-change:transform;filter:drop-shadow(0 12px 16px rgba(0,30,45,.45))}
+.sel-nome{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:31px;margin-top:4px;text-align:center;min-height:1.3em;transition:opacity .3s,transform .3s}
+.sel-nome.hide{opacity:0;transform:translateY(6px)}
+.sel-hint{margin-top:4px;color:var(--muted);font-size:14px;letter-spacing:.04em;min-height:1.4em}
+.sel-pedir{margin-top:10px;font-size:14px;font-weight:500;padding:8px 16px;border-radius:999px;background:var(--dourado);color:#00384D}
+.sel-pedir[hidden]{display:none}
+a.sel-pedir{text-decoration:none;display:inline-block}
+
+/* CARTÕES COMPACTOS (menu da loja e corporativo) */
+.mini{width:100%;margin-top:12px;display:flex;align-items:center;gap:14px;padding:10px 16px 10px 10px;border-radius:16px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(233,184,114,.45);color:var(--ink);
+  box-shadow:0 10px 24px rgba(0,30,45,.25);transition:background .2s,transform .2s,border-color .2s}
+.mini:hover,.mini:focus-visible{background:rgba(255,255,255,.14);border-color:var(--dourado);transform:translateY(-2px)}
+.mini img{width:60px;height:60px;border-radius:12px;object-fit:cover;flex:none}
+.mini .info{flex:1;min-width:0;display:flex;flex-direction:column}
+.mini .cat{font-size:11px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--dourado)}
+.mini b{font-weight:500;font-size:16px;margin-top:2px}
+.mini small{font-size:13px;color:var(--muted);margin-top:2px}
+.mini small.tag-txt{color:#F3D29C;font-weight:500}
+.mini .seta{color:var(--dourado);font-size:20px;flex:none}
+
+
+
+/* ===== destaque do momento ===== */
+.dest{display:block;width:100%;margin-top:22px;border-radius:20px;overflow:hidden;border:1px solid rgba(233,184,114,.55);background:rgba(255,255,255,.07);color:inherit;text-decoration:none;transition:transform .25s,border-color .25s}
+.dest:hover,.dest:focus-visible{transform:translateY(-2px);border-color:var(--dourado)}
+.dest img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.dest .corpo{padding:14px 16px 16px}
+.dest .cat{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--dourado)}
+.dest h3{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:27px;line-height:1.1;margin:4px 0 4px}
+.dest p{margin:0;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.dest .rod{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.preco{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:24px;color:#F3D29C;font-variant-numeric:lining-nums;-webkit-font-feature-settings:"lnum";font-feature-settings:"lnum"}
+.dest .pedir{font-size:13.5px;font-weight:500;color:#00384D;background:var(--dourado);border-radius:999px;padding:8px 15px;white-space:nowrap}
+/* ===== edição limitada (carrossel) ===== */
+.edicao{width:100%}
+.eti{display:block;text-align:center;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--dourado);margin-top:28px}
+.edicao h2{margin-top:2px}
+.edicao .sub{margin:2px 0 0;text-align:center;font-size:13px;color:var(--muted)}
+.carrossel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.carrossel::-webkit-scrollbar{display:none}
+.prod{flex:0 0 40%;max-width:168px;scroll-snap-align:start;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:inherit;text-decoration:none;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.prod:hover,.prod:focus-visible{transform:translateY(-2px);border-color:var(--dourado)}
+.prod img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.prod .i{padding:9px 10px 11px;display:flex;flex-direction:column;flex:1}
+.prod b{font-weight:500;font-size:13.5px;line-height:1.25}
+.prod small{font-size:11.5px;line-height:1.35;color:var(--muted);margin-top:3px}
+.prod .preco{font-size:19px;margin-top:auto;padding-top:6px}
+.prod .preco.ver{font-family:"DM Sans",sans-serif;font-size:12px;font-weight:500;color:var(--dourado)}
+.dica-arraste{display:block;text-align:center;font-size:11.5px;color:var(--muted);opacity:.8}
+/* preço nos botões */
+.mini .preco,.btn .preco{font-size:19px;flex:none}
+/* foto no cartão do lugar */
+.lugar.com-foto{flex-wrap:wrap;padding-top:0;overflow:hidden}
+.lugar.com-foto .foto{flex:0 0 calc(100% + 28px);margin:0 -16px 4px -12px;height:130px;background-size:cover;background-position:center}
+/* ===== quem faz ===== */
+.sobre{width:100%;margin-top:28px;display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);text-align:left}
+.sobre img{width:66px;height:66px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--dourado)}
+.sobre b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:21px;line-height:1.15}
+.sobre p{margin:3px 0 0;font-size:13.5px;line-height:1.45;color:var(--muted)}
+
+/* seletor: título em duas partes e tamanho contido */
+.sel{--size:min(30vw,120px)}
+.sel-tit{font-size:26px;line-height:1.15}
+.sel-tit span{display:block;font-family:"DM Sans",sans-serif;font-size:13.5px;font-weight:400;letter-spacing:.02em;color:var(--muted);margin-bottom:6px}
+.sel-nome{font-size:27px}
+
+/* CELULAR: tudo mais compacto para os textos caberem melhor */
+.btn .t,.mini b,.mini small,.lugar b,.lugar span,.bio{text-wrap:balance}
+@media (max-width:430px){
+  main{padding:24px 12px 36px}
+  .btn{padding:10px 14px;min-height:56px;gap:10px}
+  .btn .t{font-size:15px}
+  .btn small{font-size:12.5px}
+  .mini{gap:11px;padding:9px 12px 9px 9px}
+  .mini img{width:52px;height:52px}
+  .mini .cat{font-size:10px;letter-spacing:.07em}
+  .mini b{font-size:15px}
+  .mini small{font-size:12px}
+  .lugar{gap:11px;padding:11px 12px 11px 10px}
+  .lugar > svg{width:36px;height:36px;padding:9px}
+  .lugar b{font-size:14.5px}
+  .lugar .hor{font-size:12.5px}
+  .lugar span:not(.hor):not(.mapa){font-size:11.5px}
+  .lugar::after{width:26px;height:26px;background-size:12px}
+  .lugar .hoje{font-size:10.5px;padding:2px 7px}
+  .sel-tit{font-size:24px}
+  .sel-nome{font-size:25px}
+}
+
+footer{margin-top:34px;font-size:12.5px;color:var(--muted);text-align:center;letter-spacing:.04em;display:flex;flex-direction:column;gap:4px;align-items:center}
+footer .rod-marca{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+footer .rod-emblema{width:72px;height:auto}
+footer .rod-nome{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:500;color:#fff;letter-spacing:.01em}
+footer .rod-nome em{color:var(--dourado)}
+footer .rod-frase{margin:6px 0 0;font-size:13px;line-height:1.55;color:rgba(255,255,255,.8);letter-spacing:.01em}
+footer .rod-linha{width:100%;height:1px;background:rgba(255,255,255,.12);margin:16px 0 14px}
+footer .cred{font-size:11px;opacity:.75}
+footer .dev{margin-top:2px;font-size:11px;font-weight:300;letter-spacing:.05em;color:var(--muted);text-decoration:none;opacity:.75;transition:opacity .2s}
+footer .dev b{font-weight:400;color:var(--dourado)}
+footer .dev:hover{opacity:1}
+
+/* ABERTURA (igual ao seletor) */
+main > *:not(.logo){transition:opacity .9s ease,transform .9s cubic-bezier(.22,.61,.36,1)}
+body.esconde main > *:not(.logo){opacity:0;transform:translateY(18px)}
+main > .bio{transition-delay:.1s} main > .line,main > .status{transition-delay:.2s} main > .social{transition-delay:.28s}
+main > *:nth-child(n+6){transition-delay:.38s}
+/* o próprio logo da página começa grande no centro e sobe até o lugar dele (sem troca de logo) */
+.logo-box{isolation:isolate;transform-origin:50% 50%;will-change:transform}
+.logo-box .halo{position:absolute;inset:-35%;border-radius:50%;z-index:-1;pointer-events:none;opacity:0;
+  background:radial-gradient(closest-side,rgba(233,184,114,.35),rgba(233,184,114,0));transition:opacity 1.2s ease}
+body.intro .logo-box .halo{opacity:.85}
+body.intro{overflow:hidden}
+body.intro .logo-box{opacity:0}
+.shine{position:absolute;inset:0;pointer-events:none;
+  -webkit-mask:url(marca/logo.webp) center/contain no-repeat;mask:url(marca/logo.webp) center/contain no-repeat;
+  background:linear-gradient(105deg,transparent 35%,rgba(255,240,210,.95) 50%,transparent 65%) no-repeat;
+  background-size:250% 100%;background-position:130% 0}
+@keyframes surge{from{opacity:0;transform:scale(.86);filter:blur(10px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
+@keyframes halo{0%{opacity:0;transform:scale(.7)}50%{opacity:1;transform:scale(1)}100%{opacity:.6;transform:scale(1.05)}}
+@keyframes sweep{from{background-position:130% 0}to{background-position:-30% 0}}
+
+</style>
+</head>
+<body class="intro esconde">
+
+
+<main>
+  <div class="logo logo-box" id="logoBox"><span class="halo"></span><img class="logo" id="logo" src="marca/logo.webp" alt="Santa Bala doceria"><div class="shine"></div></div>
+  <p class="bio" id="bio"></p>
+  <div class="line"></div>
+  <div class="status" id="status" hidden></div>
+  <nav class="social" id="redes" aria-label="Redes sociais"></nav>
+  <div class="lista" id="links"></div>
+  <a class="dest" id="destaque" target="_blank" rel="noopener" data-id="destaque" hidden></a>
+  <section class="edicao" id="edicao" hidden></section>
+  <h2 id="tLugares">Onde nos <em>encontrar</em></h2>
+  <div class="lista" id="lugares"></div>
+  <h2 id="tCursos">Cursos <em>SB</em></h2>
+  <div class="lista" id="cursos"></div>
+  <section class="sobre" id="sobre" hidden></section>
+
+  <section class="sel" id="sel">
+    <h2 class="sel-tit"><span id="selPergunta">Não sabe qual sabor escolher?</span>Deixa a <em>Santa Bala</em> escolher</h2>
+    <div class="reel" id="reel" role="button" aria-label="Girar o seletor de balas" tabindex="0"></div>
+    <div class="sel-nome hide" id="selNome" aria-live="polite"></div>
+    <div class="sel-hint" id="selHint">toque para girar</div>
+    <a class="sel-pedir" id="selPedir" href="https://pedido.anota.ai/loja/santa-bala?f=msa" target="_blank" rel="noopener" data-id="seletor-pedir" hidden>É essa! Peça a sua pelo delivery ↗</a>
+  </section>
+  <script>
+  (function(){
+    var pedir = document.getElementById("selPedir");
+    if (new URLSearchParams(location.search).get("o") === "vitrine") {
+      document.getElementById("selPergunta").textContent = "Tá na vitrine e não sabe qual escolher?";
+      var d = document.createElement("div"); d.className = pedir.className; d.id = "selPedir"; d.hidden = true;
+      d.textContent = "É essa! Mostra a tela no balcão 😉"; pedir.replaceWith(d);
+    }
+  })();
+  </script>
+
+  <footer>
+    <div class="rod-marca">
+      <img class="rod-emblema" src="marca/emblema.webp" alt="" width="248" height="126" loading="lazy">
+    </div>
+    <div class="rod-linha"></div>
+    <span>SantaBala © <span id="ano">2026</span>. All rights reserved.</span>
+    <a class="dev" href="https://instagram.com/nayaramads" target="_blank" rel="noopener" data-id="credito-nayaramads">Desenvolvido por <b>nayaramads</b></a>
+  </footer>
+</main>
+
+<script src="conteudo.js"></script>
+<script>
+// ===== MÉTRICAS =====
+// Cada visita e cada clique vão para /api/t (o servidor junta cidade, aparelho e origem).
+const SID = (() => { try { let s = sessionStorage.getItem("sb_sid"); if (!s) { s = Math.random().toString(36).slice(2) + Date.now().toString(36); sessionStorage.setItem("sb_sid", s); } return s; } catch { return ""; } })();
+const VID = (() => { try { let v = localStorage.getItem("sb_vid"); if (!v) { v = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem("sb_vid", v); } return v; } catch { return ""; } })();
+const Q = new URLSearchParams(location.search);
+// ?eu=1 marca este navegador como da equipe (não conta nas métricas); ?eu=0 desfaz.
+// Entrar no painel também marca, sozinho.
+try {
+  const eu = new URLSearchParams(location.search).get("eu");
+  if (eu === "1") localStorage.setItem("sb_ignorar", "1");
+  if (eu === "0") localStorage.removeItem("sb_ignorar");
+} catch {}
+const IGNORAR = (() => { try { return localStorage.getItem("sb_ignorar") === "1"; } catch { return false; } })();
+function track(tipo, alvo){
+  if (location.protocol === "file:") return;          // aberto direto do computador: não conta
+  if (IGNORAR) return;                                // navegador da equipe: não conta
+  // o app do Instagram às vezes dispara o mesmo evento 2x em menos de 1 s: só o primeiro conta
+  try { const k = tipo + ":" + (alvo || ""), t = Date.now(), u = JSON.parse(sessionStorage.getItem("sb_ult") || "{}");
+    if (t - (u[k] || 0) < 1000) return; u[k] = t; sessionStorage.setItem("sb_ult", JSON.stringify(u)); } catch {}
+  try {
+  const dados = JSON.stringify({
+    tipo, alvo: alvo || null, sid: SID, vid: VID,
+    ref: document.referrer || null,
+    utm_source: Q.get("utm_source"), utm_medium: Q.get("utm_medium"), utm_campaign: Q.get("utm_campaign"),
+    utm_content: Q.get("utm_content"), origem: Q.get("o"),
+    tela: screen.width + "x" + screen.height, idioma: navigator.language
+  });
+  if (navigator.sendBeacon) navigator.sendBeacon("/api/t", new Blob([dados], {type:"application/json"}));
+  else fetch("/api/t", {method:"POST", body:dados, keepalive:true, headers:{"content-type":"application/json"}}).catch(() => {});
+  } catch (e) {}                                       // métrica nunca pode travar a página
+}
+track("visita");
+document.addEventListener("click", e => { const a = e.target.closest("a[data-id]"); if (a) track("clique", a.dataset.id); });
+
+// ===== CONTEÚDO: vem do painel (Supabase); se não responder, usa o padrão (conteudo.js) =====
+const SB_URL = "https://degsyyymrditerlqcloq.supabase.co", SB_KEY = "sb_publishable_5tGVazxOqmuU6xVI978MMQ_AMP5iqXc";
+let C = window.SB_PADRAO;
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const urlOk = u => /^(https?:|mailto:|tel:)/i.test(u || "") ? u : "#";
+const fotoUrl = f => !f ? "" : /^https?:/i.test(f) ? f : f;   // caminho do próprio site ou foto enviada pelo painel
+const ICONES = {
+  instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"/></svg>',
+  whatsapp: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.9L.1 24l6.3-1.6A11.8 11.8 0 0 0 23.8 12a11.7 11.7 0 0 0-3.4-8.4z"/></svg>',
+  tiktok: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 0 1-2.6 2.5 2.6 2.6 0 0 1-2.6-2.6c0-1.7 1.6-3 3.3-2.5V9.6c-3.4-.5-6.4 2.2-6.4 5.7a5.7 5.7 0 0 0 5.7 5.7 5.7 5.7 0 0 0 5.7-5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3s-1.9.1-3.2-1.5z"/></svg>'
+};
+const NOME_REDE = { instagram: "Instagram", whatsapp: "WhatsApp", tiktok: "TikTok" };
+const PIN = '<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>';
+
+// ===== HORÁRIOS (fuso de Goiânia/Brasília) =====
+function agoraBR(){
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", {timeZone:"America/Sao_Paulo", year:"numeric", month:"2-digit", day:"2-digit",
+    hour:"2-digit", minute:"2-digit", hourCycle:"h23", weekday:"short"}).formatToParts(new Date()).map(x => [x.type, x.value]));
+  return { data: `${p.year}-${p.month}-${p.day}`, min: +p.hour * 60 + +p.minute,
+           dia: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday) };
+}
+const hm = m => { const h = Math.floor(m / 60), r = m % 60; return h + "h" + (r ? String(r).padStart(2, "0") : ""); };
+const minutos = t => { const [h, m] = String(t || "0:0").split(":"); return +h * 60 + (+m || 0); };
+const NOMES_DIA = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+const visivel = (it, hoje) => it.ativo !== false && (!it.de || hoje >= it.de) && (!it.ate || hoje <= it.ate);
+const ddmm = d => d.slice(8, 10) + "/" + d.slice(5, 7);
+
+const precoHTML = p => p ? `<span class="preco">${esc(p)}</span>` : "";
+function itemLink(it){
+  const prazo = it.prazo ? ` data-prazo="${esc(it.prazo)}" data-prazo-texto="${esc(it.prazoTexto || "Até")}"` : "";
+  const extra = it.prazo ? `<small class="tag-txt"${prazo} hidden></small>` : "";
+  if (it.foto) return `<a class="mini" data-id="${esc(it.id)}" href="${esc(urlOk(it.url))}" target="_blank" rel="noopener">
+      <img src="${esc(fotoUrl(it.foto))}" alt="">
+      <span class="info">${it.cat ? `<span class="cat">${esc(it.cat)}</span>` : ""}<b>${esc(it.titulo)}</b>${it.sub ? `<small>${esc(it.sub)}</small>` : ""}${extra}</span>
+      ${precoHTML(it.preco)}<span class="seta">›</span></a>`;
+  return `<a class="btn" data-id="${esc(it.id)}" href="${esc(urlOk(it.url))}" target="_blank" rel="noopener">
+      <span class="t">${esc(it.titulo)}${it.sub ? `<small>${esc(it.sub)}</small>` : ""}${extra ? `<span class="tag" ${prazo} hidden></span>` : ""}</span>
+      ${precoHTML(it.preco)}<span class="seta">›</span></a>`;
+}
+function montar(){
+  const hoje = agoraBR().data;
+  const deli = (C.links || []).find(it => it.id === "delivery" && it.url);
+  const ped = document.querySelector("a#selPedir");
+  if (ped && deli) ped.href = urlOk(deli.url);
+  const b = C.bio || {};
+  document.getElementById("bio").innerHTML = `${esc(b.antes)} ${b.destaque ? `<em>${esc(b.destaque)}</em>` : ""}${b.linha2 ? `<span class="bio2">${esc(b.linha2)}</span>` : ""}`;
+  document.getElementById("redes").innerHTML = ["instagram","whatsapp","tiktok"].filter(r => C.redes && C.redes[r])
+    .map(r => `<a href="${esc(urlOk(C.redes[r]))}" data-id="${r}" aria-label="${NOME_REDE[r]} da Santa Bala" target="_blank" rel="noopener">${ICONES[r]}</a>`).join("");
+  document.getElementById("links").innerHTML = (C.links || []).filter(it => visivel(it, hoje)).map(itemLink).join("");
+  // destaque do momento
+  const d = C.destaque, dEl = document.getElementById("destaque");
+  if (d && d.titulo && visivel(d, hoje)) {
+    const interno = /^#/.test(d.url || "");
+    dEl.href = interno ? d.url : urlOk(d.url);
+    if (interno) { dEl.removeAttribute("target"); dEl.removeAttribute("rel"); } else { dEl.target = "_blank"; dEl.rel = "noopener"; }
+    dEl.innerHTML = `${d.foto ? `<img src="${esc(fotoUrl(d.foto))}" alt="${esc(d.titulo)}" loading="lazy">` : ""}<div class="corpo">
+      ${d.etiqueta ? `<span class="cat">${esc(d.etiqueta)}</span>` : ""}<h3>${esc(d.titulo)}</h3>${d.texto ? `<p>${esc(d.texto)}</p>` : ""}
+      <div class="rod">${precoHTML(d.preco) || "<span></span>"}<span class="pedir">${esc(d.botao || "Pedir")} ↗</span></div></div>`;
+    dEl.hidden = false;
+  } else dEl.hidden = true;
+  // edição limitada
+  const e = C.edicao, eEl = document.getElementById("edicao");
+  const itensE = e && visivel(e, hoje) ? (e.itens || []).filter(it => it.nome && it.ativo !== false) : [];
+  if (itensE.length) {
+    eEl.innerHTML = `${e.etiqueta ? `<span class="eti">${esc(e.etiqueta)}</span>` : ""}<h2>${esc(e.titulo || "")}${e.destaque ? ` <em>${esc(e.destaque)}</em>` : ""}</h2>
+      ${e.texto ? `<p class="sub">${esc(e.texto)}</p>` : ""}
+      <div class="carrossel">${itensE.map(it => `<a class="prod" data-id="${esc(it.id)}" href="${esc(urlOk(it.url))}" target="_blank" rel="noopener">
+        ${it.foto ? `<img src="${esc(fotoUrl(it.foto))}" alt="" loading="lazy">` : ""}<span class="i"><b>${esc(it.nome)}</b>${it.texto ? `<small>${esc(it.texto)}</small>` : ""}
+        ${it.preco ? `<span class="preco">${esc(it.preco)}</span>` : `<span class="preco ver">Ver sabores ›</span>`}</span></a>`).join("")}</div>
+      ${itensE.length > 2 ? `<span class="dica-arraste">arraste para o lado ›</span>` : ""}`;
+    eEl.hidden = false;
+  } else eEl.hidden = true;
+  // quem faz
+  const s = C.sobre, sEl = document.getElementById("sobre");
+  if (s && s.ativo !== false && s.texto) {
+    sEl.innerHTML = `${s.foto ? `<img src="${esc(fotoUrl(s.foto))}" alt="" loading="lazy">` : ""}<div><b>${esc(s.titulo || "Quem faz")}</b><p>${esc(s.texto)}</p></div>`;
+    sEl.hidden = false;
+  } else sEl.hidden = true;
+  const cursos = (C.cursos || []).filter(it => visivel(it, hoje));
+  document.getElementById("cursos").innerHTML = cursos.map(itemLink).join("");
+  document.getElementById("tCursos").hidden = !cursos.length;
+  const lugares = (C.lugares || []).filter(it => visivel(it, hoje));
+  const fechados = l => { const f = [0,1,2,3,4,5,6].filter(k => !(l.dias && l.dias[k])); const N = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+    return l.principal && f.length && f.length <= 2 ? " · " + f.map(k => N[k]).join(" e ") + " fechado" : ""; };
+  document.getElementById("lugares").innerHTML = lugares.map(l => `<a class="lugar${l.foto ? " com-foto" : ""}" data-id="${esc(l.id)}" target="_blank" rel="noopener"
+      href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.busca || l.endereco || l.nome)}">${l.foto ? `<span class="foto" style="background-image:url('${esc(fotoUrl(l.foto))}')"></span>` : ""}${PIN}
+      <div><b>${esc(l.nome)}<em class="hoje" hidden></em></b><span>${esc(l.endereco)}</span><span class="hor">${esc(window.SB_HORARIO_TEXTO(l.dias, l.obs) + fechados(l))}</span></div></a>`).join("");
+  document.getElementById("tLugares").hidden = !lugares.length;
+  atualizarHorarios();
+}
+
+function atualizarHorarios(){
+  const a = agoraBR();
+  // 1) status da loja (lugar marcado como principal)
+  const st = document.getElementById("status");
+  const loja = (C.lugares || []).find(l => l.principal && l.ativo !== false);
+  const L = d => loja && loja.dias && loja.dias[d] ? [minutos(loja.dias[d][0]), minutos(loja.dias[d][1])] : null;
+  if (!loja || ![0,1,2,3,4,5,6].some(L)) st.hidden = true;
+  else {
+    const hoje = L(a.dia); let txt, aberto = false, irPara = null;
+    // loja fechada, mas tem feira/evento atendendo agora? mostra esse lugar no lugar do "fechada"
+    const outros = (C.lugares || []).filter(l => l !== loja && visivel(l, a.data) && l.dias && l.dias[a.dia])
+      .filter(l => { const v = l.dias[a.dia]; return a.min >= minutos(v[0]) && a.min < minutos(v[1]); });
+    if (hoje && a.min >= hoje[0] && a.min < hoje[1]) { aberto = true; txt = `Loja aberta agora · fecha às ${hm(hoje[1])}`; }
+    else if (outros.length) { aberto = true; irPara = outros[0].id;
+      txt = outros.length === 1 ? `Atendendo agora: ${esc(outros[0].nome)} · até ${hm(minutos(outros[0].dias[a.dia][1]))}`
+                                : `Atendendo agora em ${outros.length} lugares · veja onde ↓`; }
+    else if (hoje && a.min < hoje[0]) txt = `Loja fechada · abre hoje às ${hm(hoje[0])}`;
+    else { let d = (a.dia + 1) % 7; while (!L(d)) d = (d + 1) % 7;
+           txt = `Loja fechada · abre ${d === (a.dia + 1) % 7 ? "amanhã" : NOMES_DIA[d]} às ${hm(L(d)[0])}`; }
+    st.className = "status" + (aberto ? "" : " fechado") + (irPara ? " ir" : "");
+    st.innerHTML = `<i></i>${txt}`; st.hidden = false;
+    st.dataset.ir = irPara || "";
+  }
+  // 2) contagens regressivas (links com prazo)
+  document.querySelectorAll("[data-prazo]").forEach(el => {
+    const p = el.dataset.prazo, txt = el.dataset.prazoTexto || "Até";
+    const faltam = Math.round((Date.parse(p) - Date.parse(a.data)) / 864e5);
+    if (isNaN(faltam) || faltam < 0) { el.hidden = true; return; }
+    el.hidden = false;
+    el.textContent = faltam === 0 ? `${txt} hoje: último dia!` : faltam === 1 ? `${txt} amanhã (${ddmm(p)})!` : `${txt} ${ddmm(p)} · faltam ${faltam} dias`;
+  });
+  // 3) endereços: selo "hoje"/"aberto agora"; quem funciona hoje vai para o topo
+  const box = document.getElementById("lugares");
+  const itens = [...box.querySelectorAll(".lugar")].map((el, i) => {
+    const cfg = (C.lugares || []).find(l => l.id === el.dataset.id) || {};
+    const tag = el.querySelector(".hoje");
+    const v = cfg.dias && cfg.dias[a.dia], h = v ? [minutos(v[0]), minutos(v[1])] : null;
+    let prio = 2;
+    if (h && a.min >= h[0] && a.min < h[1]) { tag.textContent = "ABERTO AGORA"; tag.className = "hoje agora"; tag.hidden = false; prio = 0; }
+    else if (h && a.min < h[0]) { tag.textContent = `HOJE ${hm(h[0])}–${hm(h[1])}`; tag.className = "hoje"; tag.hidden = false; prio = 1; }
+    else tag.hidden = true;
+    el.classList.toggle("destacado", prio < 2 && !cfg.principal);
+    el.classList.toggle("aberto", prio === 0);
+    return { el, prio, i };
+  });
+  itens.sort((x, y) => x.prio - y.prio || x.i - y.i).forEach(x => box.appendChild(x.el));
+}
+montar();
+setInterval(atualizarHorarios, 60000);
+// tocar no status de feira/evento leva até o cartão do lugar (que já está no topo de "Onde nos encontrar")
+document.getElementById("status").addEventListener("click", e => {
+  const id = e.currentTarget.dataset.ir; if (!id) return;
+  const card = document.querySelector(`#lugares .lugar[data-id="${id}"]`); if (!card) return;
+  card.scrollIntoView({ behavior: "smooth", block: "center" });
+  card.classList.remove("piscar"); void card.offsetWidth; card.classList.add("piscar");
+  track("clique", "status-" + id);
+});
+// busca a versão salva no painel
+fetch(SB_URL + "/rest/v1/sb_links_config?id=eq.1&select=dados", { headers: { apikey: SB_KEY } })
+  .then(r => r.ok ? r.json() : null)
+  .then(r => { if (r && r[0] && r[0].dados) { C = r[0].dados; montar(); } })
+  .catch(() => {});
+
+// ===== TEMAS POR DATA + BRINCADEIRA DO LOGO =====
+// Para criar um tema novo (Páscoa, Dia das Mães, Namorados...): adicione aqui com o período (MM-DD).
+const TEMAS = [
+  { id: "natal",    de: "12-01", ate: "12-26" },
+  { id: "ano-novo", de: "12-27", ate: "01-06" },
+];
+function temaDeHoje(){
+  const q = new URLSearchParams(location.search).get("tema");          // ?tema=natal para testar
+  if (q) return q;
+  const md = agoraBR().data.slice(5);
+  const t = TEMAS.find(t => t.de <= t.ate ? (md >= t.de && md <= t.ate) : (md >= t.de || md <= t.ate));
+  return t ? t.id : "padrao";
+}
+const TEMA = temaDeHoje();
+document.body.dataset.tema = TEMA;
+
+const logoBox = document.getElementById("logoBox");
+let gorro = null;
+function colocarGorro(){
+  if (gorro) return;
+  gorro = document.createElement("div"); gorro.className = "gorro";
+  gorro.innerHTML = '<img src="marca/gorro.webp" alt="">';
+  logoBox.appendChild(gorro);
+  const img = gorro.firstChild;
+  // garante que o navegador desenhe o gorro invisível antes de começar a surgir (senão entra seco)
+  const surgir = () => { void gorro.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(() => gorro.classList.add("surge"))); };
+  if (img.complete) surgir(); else img.addEventListener("load", surgir, {once:true});
+}
+function efeitoNatal(){
+  if (!gorro) colocarGorro();
+  else { gorro.className = "gorro surge"; void gorro.offsetWidth; gorro.className = "gorro surge pulinho"; }
+  neve();
+}
+if (TEMA === "natal") new Image().src = "marca/gorro.webp";
+
+function faiscas(){
+  for (let i = 0; i < 14; i++) {
+    const f = document.createElement("span");
+    f.className = "faisca" + (i % 3 === 0 ? " estrela" : "");
+    const ang = (i / 14) * Math.PI * 2 + Math.random() * .4, dist = 70 + Math.random() * 60;
+    f.style.setProperty("--x", Math.cos(ang) * dist + "px");
+    f.style.setProperty("--y", Math.sin(ang) * dist * .8 + "px");
+    f.style.setProperty("--s", (i % 3 === 0 ? 12 + Math.random() * 6 : 5 + Math.random() * 5) + "px");
+    f.style.setProperty("--d", (.8 + Math.random() * .5) + "s");
+    logoBox.appendChild(f); setTimeout(() => f.remove(), 1400);
+  }
+}
+function neve(){
+  for (let i = 0; i < 16; i++) {
+    const n = document.createElement("span"); n.className = "neve"; n.textContent = i % 4 === 0 ? "✦" : "❄";
+    const ang = -Math.PI / 2 + (Math.random() - .5) * Math.PI * 1.5, dist = 60 + Math.random() * 80;
+    n.style.setProperty("--x", Math.cos(ang) * dist + "px");
+    n.style.setProperty("--y", Math.sin(ang) * dist * .6 + 40 + Math.random() * 40 + "px");
+    n.style.setProperty("--s", (9 + Math.random() * 9) + "px");
+    n.style.setProperty("--r", (Math.random() * 300 - 150) + "deg");
+    n.style.setProperty("--d", (1.1 + Math.random() * .7) + "s");
+    if (i % 4 === 0) n.style.color = "#F3D29C";
+    logoBox.appendChild(n); setTimeout(() => n.remove(), 2000);
+  }
+}
+function fogos(){
+  const CORES = ["#F3D29C", "#FFFFFF", "#E9B872", "#A9D3E0"];
+  const pontos = [[-80, -40], [85, -55], [0, -95], [-30, 10], [60, 5]].sort(() => Math.random() - .5).slice(0, 3);
+  pontos.forEach(([px, py], k) => setTimeout(() => {
+    const cx = logoBox.offsetWidth / 2 + px, cy = logoBox.offsetHeight / 2 + py;
+    const r = document.createElement("span"); r.className = "rastro"; r.style.left = cx + "px"; r.style.top = cy + "px";
+    logoBox.appendChild(r); setTimeout(() => r.remove(), 500);
+    setTimeout(() => {
+      const cor = CORES[Math.floor(Math.random() * CORES.length)], n = 20;
+      for (let i = 0; i < n; i++) {
+        const f = document.createElement("span"); f.className = "fogo";
+        const ang = (i / n) * Math.PI * 2, dist = 40 + Math.random() * 30;
+        f.style.left = cx + "px"; f.style.top = cy + "px";
+        f.style.setProperty("--x", Math.cos(ang) * dist + "px");
+        f.style.setProperty("--y", Math.sin(ang) * dist + "px");
+        f.style.setProperty("--s", (3 + Math.random() * 2) + "px");
+        f.style.setProperty("--c", i % 5 === 0 ? "#FFFFFF" : cor);
+        f.style.setProperty("--d", (1 + Math.random() * .4) + "s");
+        logoBox.appendChild(f); setTimeout(() => f.remove(), 1600);
+      }
+    }, 420);
+  }, k * 320));
+}
+
+let brilhando = false;
+function efeitoLogo(auto){
+  if (introOn || brilhando) return;
+  brilhando = true;
+  if (!auto) { track("clique", "logo-chuva"); if (navigator.vibrate) navigator.vibrate(15); }
+  logoBox.classList.remove("pula", "brilha"); void logoBox.offsetWidth;
+  logoBox.classList.add("pula", "brilha");
+  if (TEMA === "natal") efeitoNatal();
+  else if (TEMA === "ano-novo") fogos();
+  else faiscas();
+  setTimeout(() => { brilhando = false; logoBox.classList.remove("pula", "brilha"); }, TEMA === "ano-novo" ? 1600 : 1000);
+}
+logoBox.addEventListener("click", () => efeitoLogo(false));
+
+
+// ===== EFEITO AUTOMÁTICO: roda o efeito do logo uma vez sozinho, depois só no toque =====
+function efeitoAuto(){
+  const r = logoBox.getBoundingClientRect();
+  if (r.bottom < 0 || r.top > innerHeight || document.hidden) { setTimeout(efeitoAuto, 2000); return; }   // espera o logo estar à vista
+  efeitoLogo(true);
+}
+
+// ===== SELETOR PEQUENO (igual ao seletor-santabala, em miniatura) =====
+const SEL = [
+ ["coco-tradicional","Coco Tradicional"],["maracuja","Maracujá"],["ninho","Ninho"],["ninho-nutella","Ninho com Nutella"],
+ ["olho-de-sogra","Olho de Sogra"],["ferrero","Ferrero Rocher"],["prestigio","Prestígio"],["olho-de-sogro","Olho de Sogro"],
+ ["pistache","Pistache"],["coco-doce-de-leite","Coco com Doce de Leite"],["beijinho-do-amor","Beijinho do Amor"],["confete","Confete"],
+ ["pe-de-moca","Pé de Moça"],["floresta-negra","Floresta Negra"],["cacau-50","Cacau 50%"],["raffaello","Raffaello"],["nozes","Nozes"],
+ ["coco-queimado","Coco Queimado"],["brigabrownie","Brigabrownie"],["churros-doce-de-leite","Churros com Doce de Leite"],
+ ["churros-nutella","Churros com Nutella"],["cafe","Café"],["coco-maracuja","Coco com Maracujá"],["romeu-e-julieta","Romeu e Julieta"],
+];
+// Produto de cada bala no delivery (Anota AI). Sem id = bala que não está no delivery hoje → abre o cardápio geral.
+const SEL_PRODUTO = {"coco-tradicional": "69384b10b29387ca4162ef59", "maracuja": "69e655295afc766b7862f30a", "ninho": "69384b10b29387ca4162ef6b", "ferrero": "69384b10b29387ca4162ef89", "ninho-nutella": "69384b10b29387ca4162ef87", "olho-de-sogra": "69384b10b29387ca4162ef5d", "olho-de-sogro": "69384b10b29387ca4162ef61", "pistache": "6a07612d91444d9eb1f6952e", "coco-doce-de-leite": "69384b10b29387ca4162ef71", "confete": "69384b10b29387ca4162ef75", "pe-de-moca": "69384b10b29387ca4162ef79", "romeu-e-julieta": "69384b10b29387ca4162ef83", "cacau-50": "6a69fbb7073b33e0882aa253", "coco-queimado": "6a15a13de323d08e23098253", "churros-doce-de-leite": "6ab299b79a4430b694969ed5", "beijinho-do-amor": "69384b10b29387ca4162ef7b"};
+(function(){
+  const N = SEL.length, SPEED = 6, STOP_MS = 450;
+  const reel = document.getElementById("reel"), nomeEl = document.getElementById("selNome"),
+        hint = document.getElementById("selHint"), pedir = document.getElementById("selPedir");
+  const SRC = SEL.map(b => "balas/" + b[0] + ".webp");
+  const imgs = Array.from({length:3}, () => { const el = document.createElement("img"); el.alt = ""; el.loading = "lazy"; reel.appendChild(el); return el; });
+  const order = [...Array(N).keys()].sort(() => Math.random() - .5);
+  const mod = (x, n) => ((x % n) + n) % n, at = k => order[mod(k, N)];
+  let pos = 0, state = "parado", from, to, t0, last = 0, loop = false, carregou = false;
+  const easeBack = p => { const c = 1.70158; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+  function draw(){
+    const base = Math.floor(pos), f = pos - base, H = imgs[0].offsetHeight * 0.95;
+    imgs.forEach((el, j) => { const d = j - 1, k = at(base + d);
+      if (el.dataset.k != k) { el.src = SRC[k]; el.dataset.k = k; }
+      el.style.transform = `translateY(${(f - d) * H}px)`;
+      el.style.filter = `blur(${state === "spin" ? 1.5 : 0}px) drop-shadow(0 12px 16px rgba(0,30,45,.45))`; });
+  }
+  function frame(now){
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (state === "spin") pos += SPEED * dt;
+    else if (state === "stopping") { const p = Math.min(1, (now - t0) / STOP_MS); pos = from + (to - from) * easeBack(p);
+      if (p >= 1) { state = "stopped"; pos = to; mostrar(); } }
+    draw();
+    if (state === "spin" || state === "stopping") requestAnimationFrame(frame); else loop = false;   // parado não gasta bateria
+  }
+  function rodar(){ if (!loop) { loop = true; last = performance.now(); requestAnimationFrame(frame); } }
+  function mostrar(){
+    const c = imgs[1];
+    if (!(c.complete && c.naturalWidth)) { c.addEventListener("load", mostrar, {once:true}); return; }
+    const b = SEL[at(Math.round(pos))];
+    nomeEl.textContent = b[1]; nomeEl.classList.remove("hide");
+    hint.textContent = "toque para girar de novo";
+    if (pedir.tagName === "A") {
+      const geral = pedir.dataset.geral || (pedir.dataset.geral = pedir.href);
+      const id = SEL_PRODUTO[b[0]];
+      pedir.href = id ? "https://pedido.anota.ai/product/" + id + "/0/santa-bala" : geral;
+      pedir.textContent = id ? "É essa! Peça a de " + b[1] + " ↗" : "É essa! Peça a sua pelo delivery ↗";
+      pedir.dataset.id = "seletor-pedir-" + b[0];
+    }
+    pedir.hidden = false;
+    track("clique", "seletor-resultado-" + b[0]);
+  }
+  function girar(auto){
+    if (!carregou) { SRC.forEach(s => { new Image().src = s; }); carregou = true; }
+    nomeEl.classList.add("hide"); pedir.hidden = true; hint.textContent = "toque para parar"; state = "spin"; rodar();
+    if (!auto) track("clique", "seletor-girar");
+  }
+  function parar(){ from = pos; to = Math.round(pos + 0.15); t0 = performance.now(); state = "stopping"; hint.textContent = ""; }
+  function tocar(){ if (state === "spin") parar(); else if (state === "parado" || state === "stopped") girar(); }
+  reel.addEventListener("click", tocar);
+  nomeEl.addEventListener("click", tocar);
+  reel.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); tocar(); } });
+  draw();
+  // já começa girando: gira quando o seletor aparece na tela e pausa quando sai (economiza bateria)
+  let pausado = false;
+  new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) {
+      if (state === "parado") girar(true);
+      else if (pausado) { pausado = false; state = "spin"; rodar(); }
+    } else if (state === "spin") { pausado = true; state = "parado-tela"; }
+  }), { threshold: 0.15 }).observe(reel);
+})();
+
+// ===== ABERTURA: o logo da página nasce grande no centro e sobe suave até o lugar dele =====
+const logo = document.getElementById("logo");
+let introOn = true;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+scrollTo(0, 0);
+
+function posCentro(){                       // quanto mover/aumentar o logo para ele ficar grande no meio da tela
+  logoBox.style.transform = "none";
+  const r = logoBox.getBoundingClientRect();
+  const alvoW = Math.min(innerWidth * .64, 320, innerHeight * .42);
+  const s = alvoW / r.width;
+  const dx = innerWidth / 2 - (r.left + r.width / 2);
+  const dy = innerHeight / 2 - (r.top + r.height / 2);
+  return { dx, dy, s };
+}
+const P = {dx:0, dy:0, s:1};
+let started = false, voando = false;
+function startIntro(){
+  if (started) return; started = true;
+  // estado inicial (calculado com o logo já carregado): grande, no centro, invisível e desfocado
+  Object.assign(P, posCentro());
+  logoBox.style.transition = "none";
+  logoBox.style.opacity = "0";
+  logoBox.style.filter = "blur(10px)";
+  logoBox.style.transform = `translate(${P.dx}px, ${P.dy}px) scale(${P.s * .88})`;
+  void logoBox.offsetWidth;
+  // 1) surge no centro
+  logoBox.style.transition = "opacity 1.1s ease, filter 1.1s ease, transform 1.3s cubic-bezier(.2,.7,.2,1)";
+  logoBox.style.opacity = "1";
+  logoBox.style.filter = "blur(0)";
+  logoBox.style.transform = `translate(${P.dx}px, ${P.dy}px) scale(${P.s})`;
+  // 2) brilho dourado passa por ele
+  setTimeout(() => logoBox.classList.add("brilha"), reduce ? 0 : 900);
+  // 3) sobe até o lugar dele
+  setTimeout(endIntro, reduce ? 200 : 2100);
+}
+function endIntro(){
+  if (voando) return; voando = true;
+  logoBox.classList.remove("brilha");
+  logoBox.style.transition = "opacity .6s ease, filter .6s ease, transform 1.2s cubic-bezier(.65,0,.25,1)";
+  logoBox.style.opacity = "1"; logoBox.style.filter = "none";
+  logoBox.style.transform = "translate(0px, 0px) scale(1)";
+  document.body.classList.remove("intro");                                  // halo vai apagando
+  setTimeout(() => document.body.classList.remove("esconde"), reduce ? 0 : 450);   // página aparece em cascata
+  setTimeout(() => {
+    logoBox.style.transition = ""; logoBox.style.transform = ""; logoBox.style.opacity = ""; logoBox.style.filter = "";
+    introOn = false;
+    if (TEMA === "natal") setTimeout(() => colocarGorro(), 250);           // gorrinho surge logo depois
+    setTimeout(efeitoAuto, 1700);                                           // o efeito do logo roda sozinho uma vez
+  }, reduce ? 0 : 1250);
+}
+document.addEventListener("click", () => { if (introOn && started) endIntro(); });
+document.addEventListener("keydown", e => { if (introOn && (e.key === " " || e.key === "Enter")) { e.preventDefault(); endIntro(); } });
+addEventListener("resize", () => { if (introOn && !voando) { const n = posCentro(); Object.assign(P, n);
+  logoBox.style.transition = "none"; logoBox.style.transform = `translate(${P.dx}px, ${P.dy}px) scale(${P.s})`; } });
+// sem abertura: ?abertura=0 ou link direto para o seletor (#sel, QR da vitrine)
+if (new URLSearchParams(location.search).get("abertura") === "0" || location.hash === "#sel") {
+  started = true; voando = true; introOn = false;
+  document.body.classList.remove("intro", "esconde");
+  if (location.hash === "#sel") requestAnimationFrame(() => document.getElementById("sel").scrollIntoView());
+  if (TEMA === "natal") setTimeout(() => colocarGorro(), 400);
+  setTimeout(efeitoAuto, 1800);
+}
+else if (logo.complete && logo.naturalWidth) requestAnimationFrame(startIntro);
+else { logo.addEventListener("load", startIntro); logo.addEventListener("error", () => { started = true; endIntro(); }); }
+setTimeout(() => { if (!started) { started = true; endIntro(); } }, 4000);
+</script>
+<script>document.getElementById("ano").textContent=new Date().getFullYear();</script>
+</body>
+</html>
